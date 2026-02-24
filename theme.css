@@ -1284,6 +1284,40 @@ ak-loading-overlay {
 
 
 /* ========================================= */
+
+/* USER INTERFACE ONLY (outside login): keep background full-viewport, not only inside .pf-c-page__main */
+html:has(ak-interface-user):not(:has(.pf-c-login)),
+html:has(ak-interface-user-presentation):not(:has(.pf-c-login)),
+html:has(ak-library-impl):not(:has(.pf-c-login)),
+body:has(ak-interface-user):not(:has(.pf-c-login)),
+body:has(ak-interface-user-presentation):not(:has(.pf-c-login)),
+body:has(ak-library-impl):not(:has(.pf-c-login)) {
+    background-image: var(--ak-flow-background) !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+body:has(ak-interface-user):not(:has(.pf-c-login)) .pf-c-page,
+body:has(ak-interface-user-presentation):not(:has(.pf-c-login)) .pf-c-page,
+body:has(ak-library-impl):not(:has(.pf-c-login)) .pf-c-page {
+    background-image: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+@media (max-width: 768px) {
+    html:has(ak-interface-user):not(:has(.pf-c-login)),
+    html:has(ak-interface-user-presentation):not(:has(.pf-c-login)),
+    html:has(ak-library-impl):not(:has(.pf-c-login)),
+    body:has(ak-interface-user):not(:has(.pf-c-login)),
+    body:has(ak-interface-user-presentation):not(:has(.pf-c-login)),
+    body:has(ak-library-impl):not(:has(.pf-c-login)) {
+        background-attachment: scroll !important;
+    }
+}
+
 /* === FORM INPUTS & PASSWORD TOGGLE FIX === */
 /* ========================================= */
 
